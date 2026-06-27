@@ -208,7 +208,6 @@ export type Database = {
       match_chunks: {
         Args: {
           match_count?: number
-          match_user_id: string
           paper_filter?: string[]
           query_embedding: string
         }
