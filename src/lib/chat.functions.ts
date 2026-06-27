@@ -90,10 +90,10 @@ export const sendMessage = createServerFn({ method: "POST" })
     // Retrieve relevant chunks
     const { embed, chatComplete } = await import("./ai.server");
     const [qvec] = await embed(data.content);
-    const paperFilter = (conv.paper_ids?.length ?? 0) > 0 ? conv.paper_ids : null;
+    const paperFilter = (conv.paper_ids?.length ?? 0) > 0 ? conv.paper_ids : undefined;
     const { data: matches, error: matchErr } = await supabase.rpc("match_chunks", {
       query_embedding: `[${qvec.join(",")}]` as unknown as string,
-      paper_filter: paperFilter,
+      paper_filter: paperFilter as string[] | undefined,
       match_count: 8,
     });
     if (matchErr) throw new Error(matchErr.message);
@@ -149,7 +149,7 @@ ${context_block || "(no relevant passages found)"}`;
         user_id: userId,
         role: "assistant",
         content: answer,
-        citations: citations as unknown as object,
+        citations: citations as unknown as never,
       })
       .select("id,role,content,citations,created_at")
       .single();
