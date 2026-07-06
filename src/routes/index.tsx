@@ -49,9 +49,8 @@ function Landing() {
           <Sparkles className="h-3.5 w-3.5 text-accent" />
           Retrieval-augmented research, with citations you can verify
         </div>
-        <h1 className="serif text-4xl md:text-5xl font-semibold mt-6 leading-[1.1]">
-          ResearchAI: An Intelligent Research Paper Assistant Using
-          Retrieval-Augmented Generation (RAG) and Large Language Models
+        <h1 className="serif text-5xl md:text-6xl font-semibold mt-6 leading-[1.05]">
+          Read less. <span className="text-accent">Understand more.</span>
         </h1>
         <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl">
           Upload PDFs and chat with your library. ResearchAI answers from your papers with
