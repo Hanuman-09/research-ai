@@ -17,7 +17,7 @@ import { Loader2, Plus, Send, Trash2, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/app/chat")({
-  head: () => ({ meta: [{ title: "Chat · Scholaria" }] }),
+  head: () => ({ meta: [{ title: "Chat · ResearchAI" }] }),
   component: Chat,
 });
 

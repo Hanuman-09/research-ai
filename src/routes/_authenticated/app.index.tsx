@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { FileText, Loader2, Upload, Trash2, AlertCircle, CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/")({
-  head: () => ({ meta: [{ title: "Library · Scholaria" }] }),
+  head: () => ({ meta: [{ title: "Library · ResearchAI" }] }),
   component: Library,
 });
 
