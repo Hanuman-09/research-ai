@@ -7,7 +7,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in · Scholaria" },
+      { title: "Sign in · ResearchAI" },
       { name: "description", content: "Sign in or create an account to start chatting with your research papers." },
     ],
   }),
@@ -59,7 +59,7 @@ function AuthPage() {
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <BookOpen className="h-4 w-4" />
           </span>
-          <span className="serif text-2xl font-semibold">Scholaria</span>
+          <span className="serif text-2xl font-semibold">ResearchAI</span>
         </div>
 
         <h1 className="serif text-3xl font-semibold">

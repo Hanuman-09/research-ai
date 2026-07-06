@@ -11,7 +11,7 @@ import { toAPA, toIEEE, toBibTeX, downloadText } from "@/lib/citations";
 import { ChevronLeft, Copy, Download, Loader2, RefreshCw } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/papers/$id")({
-  head: () => ({ meta: [{ title: "Paper · Scholaria" }] }),
+  head: () => ({ meta: [{ title: "Paper · ResearchAI" }] }),
   component: PaperPage,
 });
 

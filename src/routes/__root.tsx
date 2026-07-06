@@ -76,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Scholaria — AI Research Paper Assistant" },
+      { title: "ResearchAI — AI Research Paper Assistant" },
       {
         name: "description",
         content:

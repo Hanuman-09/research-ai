@@ -4,13 +4,13 @@ import { BookOpen, MessageSquare, FileSearch, Quote, Sparkles, ShieldCheck } fro
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Scholaria — AI Research Paper Assistant" },
+      { title: "ResearchAI — AI Research Paper Assistant" },
       {
         name: "description",
         content:
           "Upload research papers and chat with them. Get cited answers, summaries, methods, gaps, and APA/IEEE/BibTeX exports — powered by RAG.",
       },
-      { property: "og:title", content: "Scholaria — AI Research Paper Assistant" },
+      { property: "og:title", content: "ResearchAI — AI Research Paper Assistant" },
       {
         property: "og:description",
         content:
@@ -29,7 +29,7 @@ function Landing() {
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <BookOpen className="h-4 w-4" />
           </span>
-          Scholaria
+          ResearchAI
         </Link>
         <nav className="flex items-center gap-3">
           <Link to="/auth" className="text-sm text-muted-foreground hover:text-foreground">
@@ -49,11 +49,12 @@ function Landing() {
           <Sparkles className="h-3.5 w-3.5 text-accent" />
           Retrieval-augmented research, with citations you can verify
         </div>
-        <h1 className="serif text-5xl md:text-6xl font-semibold mt-6 leading-[1.05]">
-          Read less. <span className="text-accent">Understand more.</span>
+        <h1 className="serif text-4xl md:text-5xl font-semibold mt-6 leading-[1.1]">
+          ResearchAI: An Intelligent Research Paper Assistant Using
+          Retrieval-Augmented Generation (RAG) and Large Language Models
         </h1>
         <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl">
-          Upload PDFs and chat with your library. Scholaria answers from your papers with
+          Upload PDFs and chat with your library. ResearchAI answers from your papers with
           page-level citations, generates summaries and method digests, and exports clean
           APA, IEEE, and BibTeX entries.
         </p>
@@ -62,7 +63,7 @@ function Landing() {
             to="/auth"
             className="rounded-md bg-primary text-primary-foreground px-5 py-3 font-medium hover:opacity-90"
           >
-            Start free
+            Get Started
           </Link>
           <a
             href="#features"
@@ -115,7 +116,7 @@ function Landing() {
       </section>
 
       <footer className="px-6 md:px-12 py-10 border-t border-border text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Scholaria
+        © {new Date().getFullYear()} ResearchAI
       </footer>
     </div>
   );

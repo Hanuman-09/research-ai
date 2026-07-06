@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { FileText, Loader2, Upload, Trash2, AlertCircle, CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/")({
-  head: () => ({ meta: [{ title: "Library · Scholaria" }] }),
+  head: () => ({ meta: [{ title: "Library · ResearchAI" }] }),
   component: Library,
 });
 
@@ -185,7 +185,7 @@ function EmptyState({ onUpload }: { onUpload: () => void }) {
       </div>
       <h3 className="serif text-xl font-medium">Upload your first paper</h3>
       <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
-        Drop a PDF and Scholaria will parse, chunk, and embed it for citation-grounded chat.
+        Drop a PDF and ResearchAI will parse, chunk, and embed it for citation-grounded chat.
       </p>
       <button
         onClick={onUpload}
