@@ -1,7 +1,8 @@
 import { createFileRoute, Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
-import { BookOpen, LayoutGrid, MessageSquare, LogOut } from "lucide-react";
+import { BookOpen, LayoutGrid, MessageSquare, LogOut, AlertTriangle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
+import { useSession } from "@/lib/auth-hook";
 
 export const Route = createFileRoute("/_authenticated/app")({
   component: AppShell,
@@ -11,6 +12,7 @@ function AppShell() {
   const navigate = useNavigate();
   const loc = useLocation();
   const qc = useQueryClient();
+  const { session } = useSession();
 
   async function signOut() {
     await qc.cancelQueries();
@@ -54,15 +56,39 @@ function AppShell() {
             );
           })}
         </nav>
-        <button
-          onClick={signOut}
-          className="m-3 inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-sidebar-accent/60"
-        >
-          <LogOut className="h-4 w-4" /> Sign out
-        </button>
+        {session ? (
+          <button
+            onClick={signOut}
+            className="m-3 inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-sidebar-accent/60"
+          >
+            <LogOut className="h-4 w-4" /> Sign out
+          </button>
+        ) : null}
       </aside>
-      <main className="flex-1 min-w-0">
-        <Outlet />
+      <main className="flex-1 min-w-0 flex flex-col">
+        <div className="flex justify-end px-6 py-3 border-b border-border bg-paper/60">
+          {session ? (
+            <div className="text-xs text-muted-foreground">
+              Signed in as <span className="text-foreground">{session.user.email}</span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground">
+                <AlertTriangle className="h-3.5 w-3.5 text-accent" />
+                You're browsing as a guest. Sign in to save your papers and chats.
+              </div>
+              <Link
+                to="/auth"
+                className="text-sm rounded-md bg-primary text-primary-foreground px-3 py-1.5 hover:opacity-90"
+              >
+                Sign in
+              </Link>
+            </div>
+          )}
+        </div>
+        <div className="flex-1 min-w-0">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

@@ -1,7 +1,6 @@
-import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { useSession } from "@/lib/auth-hook";
 import { Loader2 } from "lucide-react";
-import { useEffect } from "react";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -9,14 +8,9 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function Guard() {
-  const { session, loading } = useSession();
-  const navigate = useNavigate();
+  const { loading } = useSession();
 
-  useEffect(() => {
-    if (!loading && !session) navigate({ to: "/auth" });
-  }, [loading, session, navigate]);
-
-  if (loading || !session) {
+  if (loading) {
     return (
       <div className="min-h-screen grid place-items-center">
         <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
