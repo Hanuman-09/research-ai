@@ -36,7 +36,7 @@ function Landing() {
             Sign in
           </Link>
           <Link
-            to="/auth"
+            to="/app"
             className="text-sm rounded-md bg-primary text-primary-foreground px-4 py-2 hover:opacity-90"
           >
             Get started
