@@ -59,7 +59,7 @@ function Landing() {
         </p>
         <div className="mt-8 flex gap-3">
           <Link
-            to="/auth"
+            to="/app"
             className="rounded-md bg-primary text-primary-foreground px-5 py-3 font-medium hover:opacity-90"
           >
             Get Started
