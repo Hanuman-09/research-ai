@@ -1,23 +1,56 @@
-// Server-only helpers for Lovable AI Gateway calls (embeddings + chat).
-const GATEWAY = "https://ai.gateway.lovable.dev/v1";
-export const EMBED_MODEL = "openai/text-embedding-3-small";
-export const CHAT_MODEL = "google/gemini-2.5-flash";
+// Server-only helpers for AI calls (embeddings + chat).
+//
+// Two modes, auto-detected at runtime:
+//
+// 1. LOCAL / SELF-HOSTED (recommended when running the downloaded ZIP):
+//    Set OPENAI_API_KEY in your .env. Requests go directly to OpenAI.
+//    Get a key at https://platform.openai.com/api-keys
+//
+// 2. LOVABLE HOSTED: If OPENAI_API_KEY is not set, we fall back to the
+//    Lovable AI Gateway using LOVABLE_API_KEY. This only works inside the
+//    Lovable preview / published deployment where the key is injected.
+//
+// Embedding dimension is 1536 in both modes (text-embedding-3-small), so
+// the pgvector column and stored embeddings remain compatible.
 
-function key() {
-  const k = process.env.LOVABLE_API_KEY;
-  if (!k) throw new Error("LOVABLE_API_KEY not configured");
-  return k;
+type Provider = "openai" | "lovable";
+
+function resolveProvider(): { provider: Provider; baseUrl: string; apiKey: string; chatModel: string; embedModel: string } {
+  const openaiKey = process.env.OPENAI_API_KEY;
+  if (openaiKey) {
+    return {
+      provider: "openai",
+      baseUrl: "https://api.openai.com/v1",
+      apiKey: openaiKey,
+      chatModel: process.env.OPENAI_CHAT_MODEL ?? "gpt-4o-mini",
+      embedModel: "text-embedding-3-small",
+    };
+  }
+  const lovableKey = process.env.LOVABLE_API_KEY;
+  if (lovableKey) {
+    return {
+      provider: "lovable",
+      baseUrl: "https://ai.gateway.lovable.dev/v1",
+      apiKey: lovableKey,
+      chatModel: "google/gemini-2.5-flash",
+      embedModel: "openai/text-embedding-3-small",
+    };
+  }
+  throw new Error(
+    "No AI key configured. Set OPENAI_API_KEY in your .env (get one at https://platform.openai.com/api-keys) to run locally.",
+  );
 }
 
 export async function embed(input: string | string[]): Promise<number[][]> {
-  const res = await fetch(`${GATEWAY}/embeddings`, {
+  const { baseUrl, apiKey, embedModel } = resolveProvider();
+  const res = await fetch(`${baseUrl}/embeddings`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${key()}`,
+      Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: EMBED_MODEL,
+      model: embedModel,
       input,
       dimensions: 1536,
     }),
@@ -36,14 +69,15 @@ export async function chatComplete(
   messages: ChatMessage[],
   opts: { model?: string; temperature?: number } = {},
 ): Promise<string> {
-  const res = await fetch(`${GATEWAY}/chat/completions`, {
+  const { baseUrl, apiKey, chatModel } = resolveProvider();
+  const res = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${key()}`,
+      Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: opts.model ?? CHAT_MODEL,
+      model: opts.model ?? chatModel,
       messages,
       temperature: opts.temperature ?? 0.3,
     }),
@@ -51,7 +85,8 @@ export async function chatComplete(
   if (!res.ok) {
     const t = await res.text();
     if (res.status === 429) throw new Error("AI rate limit reached. Please retry shortly.");
-    if (res.status === 402) throw new Error("AI credits exhausted. Add credits in workspace billing.");
+    if (res.status === 402) throw new Error("AI credits exhausted. Add credits to your provider account.");
+    if (res.status === 401) throw new Error("AI key is invalid. Check OPENAI_API_KEY in your .env.");
     throw new Error(`Chat failed (${res.status}): ${t.slice(0, 300)}`);
   }
   const json = (await res.json()) as { choices: { message: { content: string } }[] };
